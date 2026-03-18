@@ -1,0 +1,396 @@
+//
+//  MKAIScanTimingController.m
+//  MKLoRaWAN-AI_Example
+//
+//  Created by aa on 2022/10/24.
+//  Copyright © 2022 aadyx2007@163.com. All rights reserved.
+//
+
+#import "MKAIScanTimingController.h"
+
+#import "Masonry.h"
+
+#import "MKMacroDefines.h"
+#import "MKBaseTableView.h"
+#import "UIView+MKAdd.h"
+#import "UITableView+MKAdd.h"
+
+#import "MKHudManager.h"
+#import "MKPickerView.h"
+#import "MKTableSectionLineHeader.h"
+
+#import "MKAIInterface+MKAIConfig.h"
+
+#import "MKAIScanTimePointModel.h"
+
+#import "MKAIScanTimingModel.h"
+
+#import "MKAIReportTimePointCell.h"
+#import "MKAITimingModeAddCell.h"
+
+@interface MKAIScanTimingController ()<UITableViewDelegate,
+UITableViewDataSource,
+MKAITimingModeAddCellDelegate,
+MKAIReportTimePointCellDelegate>
+
+@property (nonatomic, strong)MKBaseTableView *tableView;
+
+@property (nonatomic, strong)NSMutableArray *section0List;
+
+@property (nonatomic, strong)NSMutableArray *section1List;
+
+@property (nonatomic, strong)NSMutableArray *headerList;
+
+@property (nonatomic, strong)MKAIScanTimingModel *dataModel;
+
+@property (nonatomic, strong)dispatch_source_t connectTimer;
+
+@property (nonatomic, assign)NSInteger cmdCount;
+
+@end
+
+@implementation MKAIScanTimingController
+
+- (void)dealloc {
+    NSLog(@"MKAIScanTimingController销毁");
+    if (self.connectTimer) {
+        dispatch_cancel(self.connectTimer);
+    }
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self loadSubViews];
+    [self readDataFromDevice];
+}
+
+#pragma mark - super method
+- (void)rightButtonMethod {
+    [self saveDataToDevice];
+}
+
+#pragma mark - UITableViewDelegate
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return 30.f;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    if (section == 0) {
+        return 10.f;
+    }
+    return 0.f;
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    MKTableSectionLineHeader *header = [MKTableSectionLineHeader initHeaderViewWithTableView:tableView];
+    header.headerModel = self.headerList[section];
+    return header;
+}
+
+#pragma mark - UITableViewDataSource
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return self.headerList.count;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section == 0) {
+        return self.section0List.count;
+    }
+    if (section == 1) {
+        return self.section1List.count;
+    }
+    return 0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        MKAITimingModeAddCell *cell = [MKAITimingModeAddCell initCellWithTableView:tableView];
+        cell.dataModel = self.section0List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    MKAIReportTimePointCell *cell = [MKAIReportTimePointCell initCellWithTableView:tableView];
+    cell.dataModel = self.section1List[indexPath.row];
+    cell.delegate = self;
+    [cell resetFlagForFrame];
+    return cell;
+}
+
+#pragma mark - MKAITimingModeAddCellDelegate
+- (void)ai_addButtonPressed:(NSInteger)index {
+    if (index != 0) {
+        return;
+    }
+    if (self.section1List.count >= 24) {
+        //最多10组
+        [self.view showCentralToast:@"You can set up to 24 time points!"];
+        return;
+    }
+    MKAIReportTimePointCellModel *cellModel = [[MKAIReportTimePointCellModel alloc] init];
+    cellModel.type = 0;
+    cellModel.index = self.section1List.count;
+    cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(self.section1List.count + 1)];
+    cellModel.hourIndex = 0;
+    cellModel.timeSpaceIndex = 0;
+    [self.section1List addObject:cellModel];
+    
+    [self.tableView mk_reloadSection:1 withRowAnimation:UITableViewRowAnimationNone];
+}
+
+#pragma mark - MKAIReportTimePointCellDelegate
+/**
+ 删除
+ 
+ @param index 所在index
+ */
+- (void)ai_cellDeleteButtonPressed:(NSInteger)type index:(NSInteger)index {
+    if (type != 0) {
+        return;
+    }
+    if (index > self.section1List.count - 1) {
+        return;
+    }
+    [self.section1List removeObjectAtIndex:index];
+    
+    for (NSInteger i = 0; i < self.section1List.count; i ++) {
+        MKAIReportTimePointCellModel *cellModel = self.section1List[i];
+        cellModel.index = i;
+        cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(i + 1)];
+    }
+    
+    [self.tableView mk_reloadSection:1 withRowAnimation:UITableViewRowAnimationNone];
+}
+
+/// 用户选择了hour事件
+- (void)ai_hourButtonPressed:(NSInteger)type index:(NSInteger)index {
+    if (type != 0) {
+        return;
+    }
+    if (![self cellCanSelected]) {
+        return;
+    }
+    [self showTimePointHourPickView:index];
+}
+
+/// 用户选择了时间间隔事件
+- (void)ai_timeSpaceButtonPressed:(NSInteger)type index:(NSInteger)index {
+    if (type != 0) {
+        return;
+    }
+    if (![self cellCanSelected]) {
+        return;
+    }
+    [self showTimePointTimeSpacePickView:index];
+}
+
+/**
+ 重新设置cell的子控件位置，主要是删除按钮方面的处理
+ */
+- (void)ai_cellResetFrame {
+    [self cellCanSelected];
+}
+
+- (void)ai_cellTapAction {
+    [self cellCanSelected];
+}
+
+#pragma mark - interface
+- (void)readDataFromDevice {
+    [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
+    @weakify(self);
+    [self.dataModel readDataWithSucBlock:^{
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self loadSectionDatas];
+        [self connectTimerRun];
+    } failedBlock:^(NSError * _Nonnull error) {
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
+- (void)saveDataToDevice {
+    NSMutableArray *tempList = [NSMutableArray array];
+    for (NSInteger i = 0; i < self.section1List.count; i ++) {
+        MKAIReportTimePointCellModel *cellModel = self.section1List[i];
+        MKAIScanTimePointModel *pointModel = [[MKAIScanTimePointModel alloc] init];
+        pointModel.hour = cellModel.hourIndex;
+        pointModel.minuteGear = cellModel.timeSpaceIndex;
+        [tempList addObject:pointModel];
+    }
+    [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
+    @weakify(self);
+    [self.dataModel configData:tempList sucBlock:^{
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:@"Success"];
+        [self connectTimerRun];
+    } failedBlock:^(NSError * _Nonnull error) {
+        @strongify(self);
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
+
+#pragma mark - private method
+/**
+ 当有cell右侧的删除按钮出现时，不能触发点击事件
+ 
+ @return YES可点击，NO不可点击
+ */
+- (BOOL)cellCanSelected{
+    BOOL canSelected = YES;
+    NSArray *arrCells = [self.tableView visibleCells];
+    for (int i = 0; i < [arrCells count]; i++) {
+        UITableViewCell *cell = arrCells[i];
+        if ([cell isKindOfClass:MKAIReportTimePointCell.class]) {
+            MKAIReportTimePointCell *tempCell = (MKAIReportTimePointCell *)cell;
+            if ([tempCell canReset]) {
+                [tempCell resetCellFrame];
+                canSelected = NO;
+            }
+        }
+    }
+    return canSelected;
+}
+
+- (void)showTimePointHourPickView:(NSInteger)index {
+    MKAIReportTimePointCellModel *cellModel = self.section1List[index];
+    
+    MKPickerView *pickView = [[MKPickerView alloc] init];
+    NSArray *dataList = @[@"00",@"01",@"02",@"03",
+                          @"04",@"05",@"06",@"07",
+                          @"08",@"09",@"10",@"11",
+                          @"12",@"13",@"14",@"15",
+                          @"16",@"17",@"18",@"19",
+                          @"20",@"21",@"22",@"23"];
+    [pickView showPickViewWithDataList:dataList selectedRow:cellModel.hourIndex block:^(NSInteger currentRow) {
+        cellModel.hourIndex = currentRow;
+        [self.tableView mk_reloadRow:index inSection:1 withRowAnimation:UITableViewRowAnimationNone];
+    }];
+}
+
+- (void)showTimePointTimeSpacePickView:(NSInteger)index {
+    MKAIReportTimePointCellModel *cellModel = self.section1List[index];
+    
+    MKPickerView *pickView = [[MKPickerView alloc] init];
+    NSArray *dataList = @[@"00",@"10",@"20",@"30",@"40",@"50"];
+    [pickView showPickViewWithDataList:dataList selectedRow:cellModel.timeSpaceIndex block:^(NSInteger currentRow) {
+        cellModel.timeSpaceIndex = currentRow;
+        [self.tableView mk_reloadRow:index inSection:1 withRowAnimation:UITableViewRowAnimationNone];
+    }];
+}
+
+- (void)connectTimerRun{
+    if (self.connectTimer) {
+        dispatch_cancel(self.connectTimer);
+    }
+    self.cmdCount = 0;
+    self.connectTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0,dispatch_get_global_queue(0, 0));
+    //开始时间
+    dispatch_time_t start = dispatch_time(DISPATCH_TIME_NOW, 150 * NSEC_PER_SEC);
+    //间隔时间
+    uint64_t interval = 150 * NSEC_PER_SEC;
+    dispatch_source_set_timer(self.connectTimer, start, interval, 0);
+    @weakify(self);
+    dispatch_source_set_event_handler(self.connectTimer, ^{
+        @strongify(self);
+        if (self.cmdCount == 3) {
+            dispatch_cancel(self.connectTimer);
+            return;
+        }
+        self.cmdCount ++;
+        long long recordTime = [[NSDate date] timeIntervalSince1970];
+        [MKAIInterface ai_configDeviceTime:recordTime sucBlock:nil failedBlock:nil];
+    });
+    dispatch_resume(self.connectTimer);
+}
+
+#pragma mark - loadSectionDatas
+- (void)loadSectionDatas {
+    [self loadSection0Datas];
+    [self loadSection1Datas];
+    
+    for (NSInteger i = 0; i < 2; i ++) {
+        MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
+        [self.headerList addObject:headerModel];
+    }
+    
+    [self.tableView reloadData];
+}
+
+- (void)loadSection0Datas {
+    MKAITimingModeAddCellModel * cellModel = [[MKAITimingModeAddCellModel alloc] init];
+    cellModel.index = 0;
+    cellModel.msg = @"Report Time Point";
+    [self.section0List addObject:cellModel];
+}
+
+- (void)loadSection1Datas {
+    for (NSInteger i = 0; i < self.dataModel.pointList.count; i ++) {
+        MKAIScanTimePointModel *tempModel = self.dataModel.pointList[i];
+        MKAIReportTimePointCellModel *cellModel = [[MKAIReportTimePointCellModel alloc] init];
+        cellModel.type = 0;
+        cellModel.index = i;
+        cellModel.msg = [NSString stringWithFormat:@"Time Point %ld",(long)(i + 1)];
+        cellModel.hourIndex = tempModel.hour;
+        cellModel.timeSpaceIndex = tempModel.minuteGear;
+        [self.section1List addObject:cellModel];
+    }
+}
+
+#pragma mark - UI
+- (void)loadSubViews {
+    self.defaultTitle = @"Scan Always On & Timing Report";
+    self.titleLabel.font = MKFont(15.f);
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AI", @"MKAIScanTimingController", @"ai_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.view addSubview:self.tableView];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(0);
+        make.right.mas_equalTo(0);
+        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop);
+        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+    }];
+}
+
+#pragma mark - getter
+- (MKBaseTableView *)tableView {
+    if (!_tableView) {
+        _tableView = [[MKBaseTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
+        _tableView.backgroundColor = RGBCOLOR(242, 242, 242);
+        _tableView.delegate = self;
+        _tableView.dataSource = self;
+    }
+    return _tableView;
+}
+
+- (NSMutableArray *)section0List {
+    if (!_section0List) {
+        _section0List = [NSMutableArray array];
+    }
+    return _section0List;
+}
+
+- (NSMutableArray *)section1List {
+    if (!_section1List) {
+        _section1List = [NSMutableArray array];
+    }
+    return _section1List;
+}
+
+- (NSMutableArray *)headerList {
+    if (!_headerList) {
+        _headerList = [NSMutableArray array];
+    }
+    return _headerList;
+}
+
+- (MKAIScanTimingModel *)dataModel {
+    if (!_dataModel) {
+        _dataModel = [[MKAIScanTimingModel alloc] init];
+    }
+    return _dataModel;
+}
+
+@end

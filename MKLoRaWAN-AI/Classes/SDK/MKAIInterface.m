@@ -294,7 +294,7 @@
 
 + (void)ai_readLowPowerGPSMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
                                             failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_ai_taskReadLowPowerGPSSampleTimesOperation
+    [self readDataWithTaskID:mk_ai_taskReadLowPowerGPSMinSampleIntervalOperation
                      cmdFlag:@"010f"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];

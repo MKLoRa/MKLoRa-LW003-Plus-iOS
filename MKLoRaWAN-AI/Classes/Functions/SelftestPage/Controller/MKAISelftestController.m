@@ -8,6 +8,8 @@
 
 #import "MKAISelftestController.h"
 
+#import "MLInputDodger.h"
+
 #import "Masonry.h"
 
 #import "MKMacroDefines.h"
@@ -52,6 +54,12 @@ MKAISelftestVoltageThresholdCellDelegate>
 
 - (void)dealloc {
     NSLog(@"MKAISelftestController销毁");
+}
+
+- (void)viewDidAppear:(BOOL)animated{
+    [super viewDidAppear:animated];
+    self.view.shiftHeightAsDodgeViewForMLInputDodger = 50.0f;
+    [self.view registerAsDodgeViewForMLInputDodgerWithOriginalY:self.view.frame.origin.y];
 }
 
 - (void)viewDidLoad {

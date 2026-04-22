@@ -13,91 +13,85 @@ PODS:
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
   - MKBaseBleModule (1.1.4)
-  - MKBaseModuleLibrary (2.2.6):
+  - MKBaseModuleLibrary (2.2.7):
     - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base (= 2.2.6)
-    - MKBaseModuleLibrary/Category (= 2.2.6)
-    - MKBaseModuleLibrary/Defines (= 2.2.6)
-    - MKBaseModuleLibrary/Tools (= 2.2.6)
+    - MKBaseModuleLibrary/Base (= 2.2.7)
+    - MKBaseModuleLibrary/Category (= 2.2.7)
+    - MKBaseModuleLibrary/Defines (= 2.2.7)
+    - MKBaseModuleLibrary/Tools (= 2.2.7)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base (2.2.6):
+  - MKBaseModuleLibrary/Base (2.2.7):
     - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base/Controller (= 2.2.6)
-    - MKBaseModuleLibrary/Base/MKBaseCell (= 2.2.6)
-    - MKBaseModuleLibrary/Base/NavigationController (= 2.2.6)
-    - MKBaseModuleLibrary/Base/View (= 2.2.6)
+    - MKBaseModuleLibrary/Base/Controller (= 2.2.7)
+    - MKBaseModuleLibrary/Base/MKBaseCell (= 2.2.7)
+    - MKBaseModuleLibrary/Base/NavigationController (= 2.2.7)
+    - MKBaseModuleLibrary/Base/View (= 2.2.7)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/Controller (2.2.6):
+  - MKBaseModuleLibrary/Base/Controller (2.2.7):
     - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Base/View/NavigationBar
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/MKBaseCell (2.2.6):
-    - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Category
-    - MKBaseModuleLibrary/Defines
-    - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/NavigationController (2.2.6):
+  - MKBaseModuleLibrary/Base/MKBaseCell (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View (2.2.6):
-    - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base/View/CollectionView (= 2.2.6)
-    - MKBaseModuleLibrary/Base/View/TableView (= 2.2.6)
-    - MKBaseModuleLibrary/Category
-    - MKBaseModuleLibrary/Defines
-    - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View/CollectionView (2.2.6):
+  - MKBaseModuleLibrary/Base/NavigationController (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View/TableView (2.2.6):
+  - MKBaseModuleLibrary/Base/View (2.2.7):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Base/View/CollectionView (= 2.2.7)
+    - MKBaseModuleLibrary/Base/View/NavigationBar (= 2.2.7)
+    - MKBaseModuleLibrary/Base/View/TableView (= 2.2.7)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Base/View/CollectionView (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Category (2.2.6):
+  - MKBaseModuleLibrary/Base/View/NavigationBar (2.2.7):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Base/View/TableView (2.2.7):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Category (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - MKBaseModuleLibrary/Tools/MKClassInfo
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Defines (2.2.6):
+  - MKBaseModuleLibrary/Defines (2.2.7):
     - Masonry (~> 1.1)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools (2.2.6):
+  - MKBaseModuleLibrary/Tools (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
-    - MKBaseModuleLibrary/Tools/MKClassInfo (= 2.2.6)
-    - MKBaseModuleLibrary/Tools/MKExcelManager (= 2.2.6)
+    - MKBaseModuleLibrary/Tools/MKClassInfo (= 2.2.7)
+    - MKBaseModuleLibrary/Tools/MKExcelManager (= 2.2.7)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools/MKClassInfo (2.2.6):
+  - MKBaseModuleLibrary/Tools/MKClassInfo (2.2.7):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools/MKExcelManager (2.2.6):
+  - MKBaseModuleLibrary/Tools/MKExcelManager (2.2.7):
     - libxlsxwriter (~> 1.1.7)
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - SSZipArchive (~> 2.4.0)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
   - MKCustomUIModule (2.1.10):
     - CircleProgressBar (~> 0.2)
     - Masonry (~> 1.1.0)
@@ -2944,7 +2938,6 @@ PODS:
   - MLInputDodger (1.5.2)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - WRNavigationBar (1.4.0)
   - ZIPFoundation (0.9.11)
 
 DEPENDENCIES:
@@ -2967,7 +2960,6 @@ SPEC REPOS:
     - MLInputDodger
     - SSZipArchive
     - Toast
-    - WRNavigationBar
     - ZIPFoundation
 
 EXTERNAL SOURCES:
@@ -2984,14 +2976,13 @@ SPEC CHECKSUMS:
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
-  MKBaseModuleLibrary: 42c50100661a5b394e396fbffb402350786dbc55
+  MKBaseModuleLibrary: b5196f9bf0ddfe4beee6395183c3f616cd996ffd
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MKFilterPagesModule: ae233db0335512b5bd95aeed8fae1a1469d55347
   MKLoRaWAN-AI: 06c0c6a3cca61e50b282fe502e8f90895e0ce143
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  WRNavigationBar: 10bfdf96addf14d640d07c2ef08a029c18d8af10
   ZIPFoundation: b1f0de4eed33e74a676f76e12559ab6b75990197
 
 PODFILE CHECKSUM: ab5d956a2398d9446552f2af158ca1afe632b97e

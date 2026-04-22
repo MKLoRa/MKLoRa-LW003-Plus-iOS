@@ -57,10 +57,10 @@
             [self operationFailedBlockWithMsg:@"Read GPS Limit Message Type Settings Error" block:failedBlock];
             return;
         }
-        if (![self readGatewayMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Read Gateway Message Type Settings Error" block:failedBlock];
-            return;
-        }
+//        if (![self readGatewayMessageTypeSettings]) {
+//            [self operationFailedBlockWithMsg:@"Read Gateway Message Type Settings Error" block:failedBlock];
+//            return;
+//        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -103,10 +103,10 @@
             [self operationFailedBlockWithMsg:@"Config GPS Limit Message Type Settings Error" block:failedBlock];
             return;
         }
-        if (![self configGatewayMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Config Gateway Message Type Settings Error" block:failedBlock];
-            return;
-        }
+//        if (![self configGatewayMessageTypeSettings]) {
+//            [self operationFailedBlockWithMsg:@"Config Gateway Message Type Settings Error" block:failedBlock];
+//            return;
+//        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();

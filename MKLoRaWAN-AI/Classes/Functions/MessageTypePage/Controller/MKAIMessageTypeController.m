@@ -114,7 +114,8 @@ MKTextButtonCellDelegate>
         return (self.dataModel.alarmPayload == 1 ? self.section7List.count : 1);
     }
     if (section == 8) {
-        return (self.dataModel.gatewayPayload == 1 ? self.section8List.count : 1);
+        return 0;
+//        return (self.dataModel.gatewayPayload == 1 ? self.section8List.count : 1);
     }
     return 0;
 }

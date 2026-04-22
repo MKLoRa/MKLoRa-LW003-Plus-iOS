@@ -112,7 +112,7 @@
         _appNameLabel.textColor = DEFAULT_TEXT_COLOR;
         _appNameLabel.textAlignment = NSTextAlignmentCenter;
         _appNameLabel.font = MKFont(20.f);
-        _appNameLabel.text = @"LW003-B PRO";
+        _appNameLabel.text = @"LW003 Plus";
     }
     return _appNameLabel;
 }

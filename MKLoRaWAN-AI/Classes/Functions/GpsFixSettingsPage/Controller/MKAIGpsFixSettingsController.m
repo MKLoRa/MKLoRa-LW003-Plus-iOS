@@ -313,13 +313,14 @@ mk_textSwitchCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"GPS Fix Function Settings";
+    [self setNavTitleFont:MKFont(15.f)];
     [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AI", @"MKAIGpsFixSettingsController", @"ai_slotSaveIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);
         make.top.equalTo(self.view).offset(kTopBarHeight);
-        make.bottom.equalTo(self.view).offset(-(kSafeAreaHeight + 49));
+        make.bottom.equalTo(self.view).offset(-kSafeAreaHeight);
     }];
 }
 

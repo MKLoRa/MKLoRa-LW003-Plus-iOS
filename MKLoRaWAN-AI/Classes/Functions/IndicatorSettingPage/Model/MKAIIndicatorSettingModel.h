@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKAISDKNormalDefines.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIIndicatorSettingModel : NSObject
+@interface MKAIIndicatorSettingModel : NSObject<mk_ai_indicatorSettingsProtocol>
 
 @property (nonatomic, assign)BOOL lowPower;
 

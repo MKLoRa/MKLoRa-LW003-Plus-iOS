@@ -1,0 +1,133 @@
+{
+  "name": "MKLoRaWAN-AI",
+  "version": "0.0.1",
+  "summary": "A short description of MKLoRaWAN-AI.",
+  "description": "TODO: Add long description of the pod here.",
+  "homepage": "https://github.com/lovexiaoxia/MKLoRaWAN-AI",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": {
+    "lovexiaoxia": "aadyx2007@163.com"
+  },
+  "source": {
+    "git": "https://github.com/lovexiaoxia/MKLoRaWAN-AI.git",
+    "tag": "0.0.1"
+  },
+  "platforms": {
+    "ios": "18.0"
+  },
+  "resource_bundles": {
+    "MKLoRaWAN-AI": [
+      "MKLoRaWAN-AI/Assets/*.*"
+    ]
+  },
+  "subspecs": [
+    {
+      "name": "CTMediator",
+      "source_files": "MKLoRaWAN-AI/Classes/CTMediator/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "CTMediator": [
+
+        ]
+      }
+    },
+    {
+      "name": "DatabaseManager",
+      "source_files": "MKLoRaWAN-AI/Classes/DatabaseManager/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "FMDB": [
+
+        ]
+      }
+    },
+    {
+      "name": "SDK",
+      "source_files": "MKLoRaWAN-AI/Classes/SDK/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseBleModule": [
+
+        ]
+      }
+    },
+    {
+      "name": "Target",
+      "source_files": "MKLoRaWAN-AI/Classes/Target/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-AI/Functions": [
+
+        ]
+      }
+    },
+    {
+      "name": "ConnectModule",
+      "source_files": "MKLoRaWAN-AI/Classes/ConnectModule/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-AI/SDK": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ]
+      }
+    },
+    {
+      "name": "Expand",
+      "source_files": "MKLoRaWAN-AI/Classes/Expand/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ]
+      }
+    },
+    {
+      "name": "Functions",
+      "source_files": "MKLoRaWAN-AI/Classes/Functions/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-AI/SDK": [
+
+        ],
+        "MKLoRaWAN-AI/DatabaseManager": [
+
+        ],
+        "MKLoRaWAN-AI/CTMediator": [
+
+        ],
+        "MKLoRaWAN-AI/ConnectModule": [
+
+        ],
+        "MKLoRaWAN-AI/Expand": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ],
+        "MKFilterPagesModule": [
+
+        ],
+        "HHTransition": [
+
+        ],
+        "MLInputDodger": [
+
+        ],
+        "NordicDFU": [
+          "4.16.0"
+        ]
+      }
+    }
+  ]
+}

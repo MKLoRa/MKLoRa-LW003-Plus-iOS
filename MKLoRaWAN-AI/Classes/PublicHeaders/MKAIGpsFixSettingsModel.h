@@ -1,0 +1,1 @@
+../Functions/GpsFixSettingsPage/Model/MKAIGpsFixSettingsModel.h

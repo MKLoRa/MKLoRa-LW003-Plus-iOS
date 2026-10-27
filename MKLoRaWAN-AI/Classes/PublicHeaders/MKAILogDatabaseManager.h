@@ -1,1 +1,0 @@
-../DatabaseManager/LogDatabase/MKAILogDatabaseManager.h

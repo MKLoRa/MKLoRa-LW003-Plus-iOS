@@ -1,1 +1,0 @@
-../Functions/DeviceSettingsPage/Model/MKAIDeviceSettingModel.h

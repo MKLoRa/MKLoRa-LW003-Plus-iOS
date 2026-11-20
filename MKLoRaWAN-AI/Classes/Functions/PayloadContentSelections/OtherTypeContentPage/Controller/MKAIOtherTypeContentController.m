@@ -374,7 +374,7 @@ MKAIOtherTypeContentCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Other Type Content";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AI", @"MKAIOtherTypeContentController", @"ai_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AI", @"MKAIOtherTypeContentController", @"ai_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

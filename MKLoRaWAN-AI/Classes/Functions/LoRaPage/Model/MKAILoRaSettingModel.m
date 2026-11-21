@@ -377,6 +377,10 @@
     return success;
 }
 
+- (NSInteger)regionListIndex {
+    return self.region;
+}
+
 - (BOOL)configRegion {
     __block BOOL success = NO;
     [MKAIInterface ai_configRegion:self.region sucBlock:^{

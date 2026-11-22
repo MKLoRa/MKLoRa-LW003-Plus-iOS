@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseBleModule.git", from: "1.1.6"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.41"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.49"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
     ],
     targets: [
@@ -55,8 +55,6 @@ let package = Package(
                 .headerSearchPath("Classes/Expand/TimingModeAddCell"),
                 .headerSearchPath("Classes/Functions/ScanTimePointModel"),
                 .headerSearchPath("Classes/Functions/AboutPage/Controller"),
-                .headerSearchPath("Classes/Functions/AlarmPayloadSettingsPage/Controller"),
-                .headerSearchPath("Classes/Functions/AlarmPayloadSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/AxisSettingPage/Controller"),
                 .headerSearchPath("Classes/Functions/AxisSettingPage/Model"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/Controller"),

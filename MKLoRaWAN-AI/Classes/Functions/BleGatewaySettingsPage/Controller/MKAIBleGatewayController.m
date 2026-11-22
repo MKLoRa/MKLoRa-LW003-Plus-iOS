@@ -27,7 +27,8 @@
 #import "MKAIScanReportController.h"
 #import "MKAIFilterSettingController.h"
 #import "MKAIPayloadContentController.h"
-#import "MKAIAlarmPayloadSettingsController.h"
+#import "MKAIAlarmPayloadSettingsModel.h"
+#import "MKLoRaAlarmPayloadSettingsController.h"
 
 @interface MKAIBleGatewayController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -138,7 +139,8 @@ MKTextButtonCellDelegate>
     }
     if (indexPath.section == 3 && indexPath.row == 0) {
         //Alarm Payload Settings
-        MKAIAlarmPayloadSettingsController *vc = [[MKAIAlarmPayloadSettingsController alloc] init];
+        MKLoRaAlarmPayloadSettingsController *vc = [[MKLoRaAlarmPayloadSettingsController alloc] init];
+        vc.protocol = [[MKAIAlarmPayloadSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

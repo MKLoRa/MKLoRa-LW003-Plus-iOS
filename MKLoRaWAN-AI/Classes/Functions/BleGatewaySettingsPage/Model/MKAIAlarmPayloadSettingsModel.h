@@ -6,11 +6,11 @@
 //  Copyright © 2025 lovexiaoxia. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import "MKLoRaAlarmPayloadSettingsPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIAlarmPayloadSettingsModel : NSObject
+@interface MKAIAlarmPayloadSettingsModel : NSObject <MKLoRaAlarmPayloadSettingsPageProtocol>
 
 @property (nonatomic, assign)BOOL isOn;
 

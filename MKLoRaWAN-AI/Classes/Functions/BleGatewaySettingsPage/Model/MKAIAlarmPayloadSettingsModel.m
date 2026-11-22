@@ -73,6 +73,11 @@
     });
 }
 
+#pragma mark - MKLoRaAlarmPayloadSettingsPageProtocol
+- (UIImage *)alarmPayloadSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AI", @"MKAIAlarmPayloadSettingsModel", @"ai_slotSaveIcon@2x.png");
+}
+
 #pragma mark - interface
 - (BOOL)readAlarmSwitch {
     __block BOOL success = NO;

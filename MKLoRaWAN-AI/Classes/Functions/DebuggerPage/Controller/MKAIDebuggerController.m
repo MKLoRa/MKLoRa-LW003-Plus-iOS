@@ -21,7 +21,7 @@
 #import "MKAlertView.h"
 #import "MKHudManager.h"
 
-#import "MKAILogDatabaseManager.h"
+#import "MKLoRaLogDatabaseManager.h"
 
 #import "MKAICentralManager.h"
 
@@ -216,7 +216,10 @@ MKAIDebuggerCellDelegate>
 
 - (void)deleteButtonPressed {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKAILogDatabaseManager deleteDatasWithMacAddress:self.macAddress sucBlock:^{
+    [MKLoRaLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
+                                           databaseName:@"MKAILogDB"
+                                              tableName:@"MKAILogDataTable"
+                                               sucBlock:^{
         NSMutableArray *tempList = [NSMutableArray array];
         for (NSInteger i = 0; i < self.dataList.count; i ++) {
             MKAIDebuggerCellModel *cellModel = self.dataList[i];
@@ -274,7 +277,10 @@ MKAIDebuggerCellDelegate>
 #pragma mark - private method
 - (void)readDataFromLocal {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKAILogDatabaseManager readLocalLogsWithMacAddress:self.macAddress sucBlock:^(NSArray<NSDictionary *> * _Nonnull logList) {
+    [MKLoRaLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
+                                             databaseName:@"MKAILogDB"
+                                                tableName:@"MKAILogDataTable"
+                                                 sucBlock:^(NSArray<NSDictionary *> * _Nonnull logList) {
         [[MKHudManager share] hide];
         [self loadTableViewDatas:logList];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -332,7 +338,11 @@ MKAIDebuggerCellDelegate>
         };
         [tempList addObject:dic];
     }
-    [MKAILogDatabaseManager insertLogDatas:tempList macAddress:self.macAddress sucBlock:^{
+    [MKLoRaLogDatabaseManager insertLogDatas:tempList
+                                  macAddress:self.macAddress
+                                databaseName:@"MKAILogDB"
+                                   tableName:@"MKAILogDataTable"
+                                    sucBlock:^{
         [[MKHudManager share] hide];
         if (self.leftAction) {
             //用户点击返回按钮，由于有未保存的数据，所以走数据保存流程，保存成功才会返回上一级页面

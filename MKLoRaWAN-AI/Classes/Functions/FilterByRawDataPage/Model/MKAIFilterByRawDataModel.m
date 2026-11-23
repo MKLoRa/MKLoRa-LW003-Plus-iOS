@@ -20,6 +20,7 @@
 #import "MKFilterByBXPTagController.h"
 #import "MKFilterByPirController.h"
 #import "MKFilterByTofController.h"
+#import "MKFilterByNanoController.h"
 #import "MKFilterByOtherController.h"
 
 #import "MKAIInterface.h"
@@ -33,6 +34,7 @@
 #import "MKAIFilterByBXPTagModel.h"
 #import "MKAIFilterByPirModel.h"
 #import "MKAIFilterByTofModel.h"
+#import "MKAIFilterByNanoBeaconModel.h"
 #import "MKAIFilterByOtherModel.h"
 
 @interface MKAIFilterByRawDataModel ()
@@ -60,6 +62,7 @@
              @(mk_filterByRawDataType_BXPTag),
              @(mk_filterByRawDataType_PIR),
              @(mk_filterByRawDataType_TOF),
+             @(mk_filterByRawDataType_NanoBeacon),
              @(mk_filterByRawDataType_Other)];
 }
 
@@ -140,6 +143,14 @@
             [navController pushViewController:vc animated:YES];
             return;
         }
+        case mk_filterByRawDataType_NanoBeacon: {
+            MKFilterByNanoController *vc = [[MKFilterByNanoController alloc] init];
+            MKAIFilterByNanoBeaconModel *model = [[MKAIFilterByNanoBeaconModel alloc] init];
+            model.pageTitle = @"NanoBeacon Info Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
         case mk_filterByRawDataType_Other: {
             MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
             MKAIFilterByOtherModel *model = [[MKAIFilterByOtherModel alloc] init];
@@ -213,6 +224,7 @@
         self.pir = [returnData[@"result"][@"bxp_pir"] boolValue];
         self.tof = [returnData[@"result"][@"bxp_tof"] boolValue];
         self.other = [returnData[@"result"][@"other"] boolValue];
+        self.nanoBeacon = [returnData[@"result"][@"nanoBeacon"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

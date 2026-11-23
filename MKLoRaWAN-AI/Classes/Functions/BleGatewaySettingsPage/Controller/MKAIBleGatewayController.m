@@ -27,7 +27,8 @@
 #import "MKLoRaScanReportController.h"
 #import "MKAIScanReportModel.h"
 #import "MKAIFilterSettingController.h"
-#import "MKAIPayloadContentController.h"
+#import "MKLoRaPayloadContentController.h"
+#import "MKAIPayloadContentModel.h"
 #import "MKAIAlarmPayloadSettingsModel.h"
 #import "MKLoRaAlarmPayloadSettingsController.h"
 
@@ -135,7 +136,8 @@ MKTextButtonCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Payload Content Selection
-        MKAIPayloadContentController *vc = [[MKAIPayloadContentController alloc] init];
+        MKLoRaPayloadContentController *vc = [[MKLoRaPayloadContentController alloc] init];
+        vc.protocol = [[MKAIPayloadContentModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

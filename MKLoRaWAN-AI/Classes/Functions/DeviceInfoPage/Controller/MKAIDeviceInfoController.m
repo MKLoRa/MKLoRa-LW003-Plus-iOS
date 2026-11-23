@@ -28,6 +28,10 @@
 
 @end
 
+@interface MKLoRaDeviceInfoController (MKSuperCall)
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath;
+@end
+
 @implementation MKAIDeviceInfoController
 
 - (instancetype)init {

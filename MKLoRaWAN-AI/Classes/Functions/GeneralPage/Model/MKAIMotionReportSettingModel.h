@@ -1,16 +1,16 @@
 //
 //  MKAIMotionReportSettingModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/18.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import "MKLoRaMotionModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIMotionReportSettingModel : NSObject
+@interface MKAIMotionReportSettingModel : NSObject <MKLoRaMotionModePageProtocol>
 
 @property (nonatomic, assign)BOOL fixOnStart;
 

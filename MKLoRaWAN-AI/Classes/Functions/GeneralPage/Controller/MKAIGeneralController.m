@@ -24,11 +24,14 @@
 
 #import "MKAIGeneralSettingsModel.h"
 
-#import "MKAIGpsFixSettingsController.h"
-#import "MKAIBleSettingsController.h"
+#import "MKLoRaGpsFixSettingsController.h"
+#import "MKAIGpsFixSettingsModel.h"
+#import "MKLoRaBleSettingsController.h"
+#import "MKAIBleSettingsModel.h"
 #import "MKAITHSettingsController.h"
 #import "MKAIOnOffSettingsController.h"
-#import "MKAIAxisSettingController.h"
+#import "MKLoRaAxisSettingController.h"
+#import "MKAIAxisSettingModel.h"
 
 @interface MKAIGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -105,13 +108,17 @@ mk_textSwitchCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //GPS Fix Function Settings
-        MKAIGpsFixSettingsController *vc = [[MKAIGpsFixSettingsController alloc] init];
+        MKLoRaGpsFixSettingsController *vc = [[MKLoRaGpsFixSettingsController alloc] init];
+        vc.protocol = [[MKAIGpsFixSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Bluetooth Broadcast Settings
-        MKAIBleSettingsController *vc = [[MKAIBleSettingsController alloc] init];
+        MKLoRaBleSettingsController *vc = [[MKLoRaBleSettingsController alloc] init];
+        MKAIBleSettingsModel *model = [[MKAIBleSettingsModel alloc] init];
+        model.settingsController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -123,7 +130,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 3 && indexPath.row == 0) {
         //3-Axis Setting
-        MKAIAxisSettingController *vc = [[MKAIAxisSettingController alloc] init];
+        MKLoRaAxisSettingController *vc = [[MKLoRaAxisSettingController alloc] init];
+        vc.protocol = [[MKAIAxisSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

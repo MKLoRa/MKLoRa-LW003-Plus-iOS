@@ -1,16 +1,18 @@
 //
 //  MKAIAxisSettingModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
-//  Created by aa on 2026/3/18.
+//  Created by aa on 2026/7/21.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaAxisSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIAxisSettingModel : NSObject
+@interface MKAIAxisSettingModel : NSObject <MKLoRaAxisSettingPageProtocol>
 
 @property (nonatomic, copy)NSString *wakeupThreshold;
 
@@ -23,7 +25,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
 
 @end
 

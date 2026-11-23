@@ -1,6 +1,6 @@
 //
 //  MKAITimingReportSettingModel.m
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
@@ -13,10 +13,12 @@
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
 
+#import "MKLoRaTimingReportSettingPageProtocol.h"
+
 @implementation MKAITimingReportSettingTimePointModel
 @end
 
-@interface MKAITimingReportSettingModel ()
+@interface MKAITimingReportSettingModel () <MKLoRaTimingReportSettingPageProtocol>
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
@@ -82,7 +84,7 @@
 
 - (BOOL)configTimingReportSettings:(NSArray <MKAITimingReportSettingTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKAIInterface ai_configTimingModeReportingTimePoint:pointList sucBlock:^{
+    [MKAIInterface ai_configTimingModeReportingTimePoint:(NSArray <mk_ai_timingModeReportingTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

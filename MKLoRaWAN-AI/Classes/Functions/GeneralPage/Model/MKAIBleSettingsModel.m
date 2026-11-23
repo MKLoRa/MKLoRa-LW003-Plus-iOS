@@ -1,6 +1,6 @@
 //
 //  MKAIBleSettingsModel.m
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2022/6/11.
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
@@ -9,6 +9,13 @@
 #import "MKAIBleSettingsModel.h"
 
 #import "MKMacroDefines.h"
+
+#import "UIView+MKAdd.h"
+
+#import "MKHudManager.h"
+#import "MKAlertView.h"
+
+#import "MKAIConnectModel.h"
 
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
@@ -19,9 +26,117 @@
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
 
+@property (nonatomic, copy)NSString *passwordAsciiStr;
+
+@property (nonatomic, copy)NSString *confirmAsciiStr;
+
 @end
 
 @implementation MKAIBleSettingsModel
+
+#pragma mark - MKLoRaBleSettingsPageProtocol
+
+- (NSString *)interval {
+    return self.advInterval;
+}
+
+- (void)setInterval:(NSString *)interval {
+    self.advInterval = interval;
+}
+
+- (NSArray <NSString *>*)bleSettingsPageTxPowerValues {
+    return @[@"-40dBm", @"-20dBm", @"-16dBm", @"-12dBm", @"-8dBm", @"-4dBm", @"0dBm",
+             @"2dBm", @"3dBm", @"4dBm", @"5dBm", @"6dBm", @"7dBm", @"8dBm"];
+}
+
+- (NSInteger)bleSettingsPageAdvNameMaxLength {
+    return 20;
+}
+
+- (BOOL)bleSettingsPageAlwaysShowBroadcastTimeout {
+    return YES;
+}
+
+- (NSString *)bleSettingsPageTitle {
+    return @"Bluetooth Broadcast Settings";
+}
+
+- (UIImage *)bleSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AF", @"MKAIBleSettingsModel", @"ai_slotSaveIcon@2x.png");
+}
+
+- (UIFont *)bleSettingsPageNavTitleFont {
+    return MKFont(13.f);
+}
+
+- (BOOL)hasLoginPassword {
+    return [MKAIConnectModel shared].hasPassword;
+}
+
+- (void)bleSettingsPageDidSelectChangePassword {
+    [self configPassword];
+}
+
+#pragma mark - 设置密码
+
+- (void)configPassword {
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+    }];
+
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self setPasswordToDevice];
+    }];
+    MKAlertViewTextField *passwordField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                              placeholder:@"Enter new password"
+                                                                            textFieldType:mk_normal
+                                                                                maxLength:8
+                                                                                  handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.passwordAsciiStr = text;
+    }];
+
+    MKAlertViewTextField *confirmField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                             placeholder:@"Enter new password again"
+                                                                           textFieldType:mk_normal
+                                                                               maxLength:8
+                                                                                 handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.confirmAsciiStr = text;
+    }];
+
+    NSString *msg = @"Note:The password should be 8 characters.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView addTextField:passwordField];
+    [alertView addTextField:confirmField];
+    [alertView showAlertWithTitle:@"Change Password" message:msg notificationName:@"mk_ai_needDismissAlert"];
+}
+
+- (void)setPasswordToDevice {
+    NSString *password = self.passwordAsciiStr;
+    NSString *confirmpassword = self.confirmAsciiStr;
+    if (!ValidStr(password) || !ValidStr(confirmpassword) || password.length != 8 || confirmpassword.length != 8) {
+        [self.settingsController.view showCentralToast:@"The password should be 8 characters.Please try again."];
+        return;
+    }
+    if (![password isEqualToString:confirmpassword]) {
+        [self.settingsController.view showCentralToast:@"Password do not match! Please try again."];
+        return;
+    }
+    [[MKHudManager share] showHUDWithTitle:@"Setting..."
+                                     inView:self.settingsController.view
+                              isPenetration:NO];
+    [MKAIInterface ai_configPassword:password sucBlock:^{
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:@"Success"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{

@@ -1,6 +1,6 @@
 //
 //  MKAIBleSettingsModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2022/6/11.
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
@@ -8,9 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaBleSettingsPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIBleSettingsModel : NSObject
+@interface MKAIBleSettingsModel : NSObject<MKLoRaBleSettingsPageProtocol>
+
+@property (nonatomic, weak)UIViewController *settingsController;
 
 @property (nonatomic, copy)NSString *advName;
 

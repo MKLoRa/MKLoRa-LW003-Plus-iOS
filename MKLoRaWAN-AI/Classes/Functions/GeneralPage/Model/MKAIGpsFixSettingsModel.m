@@ -1,6 +1,6 @@
 //
 //  MKAIGpsFixSettingsModel.m
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
@@ -12,6 +12,14 @@
 
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
+
+#import "MKAIPeriodicReportSettingModel.h"
+#import "MKAITimingReportSettingModel.h"
+#import "MKAIMotionReportSettingModel.h"
+#import "MKLoRaMotionModeController.h"
+
+#import "MKLoRaPeriodicReportSettingController.h"
+#import "MKLoRaTimingReportSettingController.h"
 
 @interface MKAIGpsFixSettingsModel ()
 
@@ -180,6 +188,29 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - MKLoRaGpsFixSettingsPageProtocol
+
+- (NSArray <UIViewController *> *)gpsFixSettingsPageReportViewControllers {
+    MKLoRaPeriodicReportSettingController *periodicVC = [[MKLoRaPeriodicReportSettingController alloc] init];
+    periodicVC.protocol = [[MKAIPeriodicReportSettingModel alloc] init];
+
+    MKLoRaTimingReportSettingController *timingVC = [[MKLoRaTimingReportSettingController alloc] init];
+    timingVC.protocol = [[MKAITimingReportSettingModel alloc] init];
+
+    MKLoRaMotionModeController *motionVC = [[MKLoRaMotionModeController alloc] init];
+    motionVC.protocol = [[MKAIMotionReportSettingModel alloc] init];
+
+    return @[periodicVC, timingVC, motionVC];
+}
+
+- (UIImage *)gpsFixSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AF", @"MKAIGpsFixSettingsModel", @"ai_slotSaveIcon@2x.png");
+}
+
+- (UIFont *)gpsFixSettingsPageNavTitleFont {
+    return MKFont(13.f);
 }
 
 #pragma mark - private method

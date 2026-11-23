@@ -1,6 +1,6 @@
 //
 //  MKAIPeriodicReportSettingModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 aadyx2007@163.com. All rights reserved.
@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaPeriodicReportSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIPeriodicReportSettingModel : NSObject
+@interface MKAIPeriodicReportSettingModel : NSObject <MKLoRaPeriodicReportSettingPageProtocol>
 
 @property (nonatomic, copy)NSString *interval;
 

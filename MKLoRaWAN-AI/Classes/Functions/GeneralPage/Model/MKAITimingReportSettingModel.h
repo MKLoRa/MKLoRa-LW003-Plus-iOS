@@ -1,6 +1,6 @@
 //
 //  MKAITimingReportSettingModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAISDKNormalDefines.h"
+#import "MKLoRaTimingReportSettingPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -22,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface MKAITimingReportSettingModel : NSObject
+@interface MKAITimingReportSettingModel : NSObject <MKLoRaTimingReportSettingPageProtocol>
 
 @property (nonatomic, strong)NSArray <MKAITimingReportSettingTimePointModel *>*pointList;
 

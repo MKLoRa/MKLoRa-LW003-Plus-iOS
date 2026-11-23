@@ -1,6 +1,6 @@
 //
 //  MKAIGpsFixSettingsModel.h
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "Pages/GpsFixSettingsPage/Protocol/MKLoRaGpsFixSettingsPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIGpsFixSettingsModel : NSObject
+@interface MKAIGpsFixSettingsModel : NSObject<MKLoRaGpsFixSettingsPageProtocol>
 
 /*
  0：No Report

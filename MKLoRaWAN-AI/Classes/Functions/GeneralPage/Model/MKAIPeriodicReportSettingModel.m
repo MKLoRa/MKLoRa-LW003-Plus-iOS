@@ -1,6 +1,6 @@
 //
 //  MKAIPeriodicReportSettingModel.m
-//  MKLoRaWAN-AI_Example
+//  MKLoRaWAN-AF_Example
 //
 //  Created by aa on 2026/3/17.
 //  Copyright © 2026 aadyx2007@163.com. All rights reserved.
@@ -13,7 +13,9 @@
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
 
-@interface MKAIPeriodicReportSettingModel ()
+#import "MKLoRaPeriodicReportSettingPageProtocol.h"
+
+@interface MKAIPeriodicReportSettingModel () <MKLoRaPeriodicReportSettingPageProtocol>
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 

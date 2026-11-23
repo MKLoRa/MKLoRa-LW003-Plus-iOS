@@ -30,7 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *hardware;
 
 /// 电池电压
-@property (nonatomic, copy)NSString *battery;
+@property (nonatomic, copy)NSString *voltage;
 
 /**
  mac地址

@@ -23,11 +23,11 @@
 @implementation MKAIDeviceInfoModel
 
 #pragma mark - MKLoRaDeviceInfoPageProtocol
-- (NSString *)deviceInfoPageBatteryDisplayText {
-    return [NSString stringWithFormat:@"%@V", self.battery];
+- (NSString *)deviceInfoPageVoltageDisplayText {
+    return [NSString stringWithFormat:@"%@V", self.voltage];
 }
 
-- (BOOL)deviceInfoPageSupportDecoderExport {
+- (BOOL)supportDecoderExport {
     return YES;
 }
 
@@ -35,7 +35,7 @@
     return YES;
 }
 
-- (NSString *)deviceInfoPageStartDFUNotificationName {
+- (NSString *)deviceInfoPageStartDfuNotificationName {
     return @"mk_ai_startDfuProcessNotification";
 }
 
@@ -146,7 +146,7 @@
     [MKAIInterface ai_readBatteryVoltageWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         NSInteger battery = [returnData[@"result"][@"voltage"] integerValue];
-        self.battery = [NSString stringWithFormat:@"%.3f",(battery * 0.001)];
+        self.voltage = [NSString stringWithFormat:@"%.3f",(battery * 0.001)];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

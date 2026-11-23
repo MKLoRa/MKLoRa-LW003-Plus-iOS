@@ -6,7 +6,7 @@
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
 //
 
-#import "Target_LoRaWANai_Module.h"
+#import "Target_LoRaWANAI_Module.h"
 
 #import "MKAIScanController.h"
 //

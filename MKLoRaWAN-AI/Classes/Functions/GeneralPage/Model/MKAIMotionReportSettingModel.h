@@ -42,6 +42,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL notifyEventOnEnd;
 
+@property (nonatomic, assign)NSInteger posStrategyOnStart;
+
+@property (nonatomic, assign)NSInteger posStrategyInTrip;
+
+@property (nonatomic, assign)NSInteger posStrategyOnEnd;
+
+@property (nonatomic, assign)NSInteger posStrategyOnStationary;
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;

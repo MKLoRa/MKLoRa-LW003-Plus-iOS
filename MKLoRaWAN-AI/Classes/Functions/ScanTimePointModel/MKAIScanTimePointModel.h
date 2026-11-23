@@ -9,16 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAISDKNormalDefines.h"
+#import "MKLoRaScanTimingPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAIScanTimePointModel : NSObject<mk_ai_scanTimePointProtocol>
-
-/// 0~23
-@property (nonatomic, assign)NSInteger hour;
-
-/// 0:00   1:10   2:20   3:30    4:40   5:50
-@property (nonatomic, assign)NSInteger minuteGear;
+@interface MKAIScanTimePointModel : MKLoRaScanTimePointModel<mk_ai_scanTimePointProtocol>
 
 @end
 

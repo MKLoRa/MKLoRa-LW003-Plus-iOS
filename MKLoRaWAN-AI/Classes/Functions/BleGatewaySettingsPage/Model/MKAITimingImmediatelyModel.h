@@ -17,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *duration;
 
-@property (nonatomic, strong)NSArray <MKAIScanTimePointModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaScanTimePointModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

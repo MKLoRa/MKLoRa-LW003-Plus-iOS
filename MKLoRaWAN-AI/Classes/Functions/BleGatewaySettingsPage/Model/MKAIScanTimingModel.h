@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKAIScanTimingModel : NSObject <MKLoRaScanTimingPageProtocol>
 
-@property (nonatomic, strong)NSArray <MKAIScanTimePointModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaScanTimePointModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

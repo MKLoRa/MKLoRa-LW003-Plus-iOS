@@ -13,19 +13,13 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAITimingReportSettingTimePointModel : NSObject<mk_ai_timingModeReportingTimePointProtocol>
-
-/// 0~23
-@property (nonatomic, assign)NSInteger hour;
-
-/// 0 ~ 59
-@property (nonatomic, assign)NSInteger minuteGear;
+@interface MKAITimingReportSettingTimePointModel : MKLoRaTimingReportSettingTimePointModel<mk_ai_timingModeReportingTimePointProtocol>
 
 @end
 
 @interface MKAITimingReportSettingModel : NSObject <MKLoRaTimingReportSettingPageProtocol>
 
-@property (nonatomic, strong)NSArray <MKAITimingReportSettingTimePointModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaTimingReportSettingTimePointModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

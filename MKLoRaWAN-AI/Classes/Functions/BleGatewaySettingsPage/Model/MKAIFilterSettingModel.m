@@ -13,6 +13,13 @@
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
 
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
+#import "MKAIFilterByRawDataController.h"
+
+#import "MKAIFilterByMacModel.h"
+#import "MKAIFilterByAdvNameModel.h"
+
 @interface MKAIFilterSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -178,6 +185,28 @@
         _readQueue = dispatch_queue_create("BluetoothFilterSettingsQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+#pragma mark - MKLoRaFilterSettingPageProtocol optional
+- (void)filterSettingPagePushFilterByMacFromController:(UIViewController *)controller {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKAIFilterByMacModel *model = [[MKAIFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)filterSettingPagePushFilterByAdvNameFromController:(UIViewController *)controller {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKAIFilterByAdvNameModel *model = [[MKAIFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)filterSettingPagePushFilterByRawDataFromController:(UIViewController *)controller {
+    MKAIFilterByRawDataController *vc = [[MKAIFilterByRawDataController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end

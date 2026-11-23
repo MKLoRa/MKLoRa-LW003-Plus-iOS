@@ -273,12 +273,20 @@ MKAITextButtonCellDelegate>
 - (NSString *)generateFullJSTXTWithParameters:(NSDictionary *)parameters {
     // 1. 读取原始JS文件全部内容
     NSString *jsPath = [self loadJsPath];
-        
+    if (!ValidStr(jsPath)) {
+        NSLog(@"[MKAIDeviceInfoController] loadJsPath returned nil, bundle not found");
+        return @"";
+    }
+
     // 2. 读取原始JS内容
     NSMutableString *jsContent = [NSMutableString stringWithContentsOfFile:jsPath
                                                                 encoding:NSUTF8StringEncoding
                                                                    error:nil];
-    
+    if (!jsContent) {
+        NSLog(@"[MKAIDeviceInfoController] Failed to read JS file at: %@", jsPath);
+        return @"";
+    }
+
     // 3. 定义参数替换字典（包含所有可能的参数格式）
     NSDictionary *paramReplacements = @{
         @"iBeaconFlag": @"(0x01FF|\\d+)",
@@ -408,10 +416,35 @@ MKAITextButtonCellDelegate>
 }
 
 - (NSString *)loadJsPath {
-    NSBundle *bundle = [NSBundle bundleForClass:NSClassFromString(@"MKAIDeviceInfoController")];
-    NSString *bundlePath = [bundle pathForResource:@"MKLoRaWAN-AI" ofType:@"bundle"];
-    NSBundle *resourceBundle = [NSBundle bundleWithPath:bundlePath];
-    return [resourceBundle pathForResource:@"LW003_PLUS" ofType:@"js"];
+    NSString *jsName = @"LW003_PLUS";
+    NSString *jsExt = @"js";
+
+    // SPM 自动生成资源 bundle 的命名格式为 <Target>_<Module>.bundle，
+    // 例如 MKLoRaWAN-AI_MKLoRaWAN-AI.bundle；旧工程可能是 MKLoRaWAN-AI.bundle。
+    NSArray<NSString *> *bundleNames = @[
+        @"MKLoRaWAN-AI_MKLoRaWAN-AI",
+        @"MKLoRaWAN-AI",
+    ];
+    NSArray<NSBundle *> *candidates = @[
+        [NSBundle mainBundle],
+        [NSBundle bundleForClass:[self class]],
+        [NSBundle bundleForClass:NSClassFromString(@"MKAIDeviceInfoController")],
+    ];
+    for (NSBundle *bundle in candidates) {
+        if (!bundle) continue;
+        // 1. 尝试直接在该 bundle 里找 JS
+        NSString *direct = [bundle pathForResource:jsName ofType:jsExt];
+        if (ValidStr(direct)) return direct;
+        // 2. 尝试在该 bundle 里找各命名的 .bundle 再取 JS
+        for (NSString *bn in bundleNames) {
+            NSString *bundlePath = [bundle pathForResource:bn ofType:@"bundle"];
+            if (!ValidStr(bundlePath)) continue;
+            NSString *jsPath = [[NSBundle bundleWithPath:bundlePath] pathForResource:jsName ofType:jsExt];
+            if (ValidStr(jsPath)) return jsPath;
+        }
+    }
+    NSLog(@"[MKAIDeviceInfoController] %@.%@ not found in any candidate bundle", jsName, jsExt);
+    return nil;
 }
 
 #pragma mark - loadSectionDatas

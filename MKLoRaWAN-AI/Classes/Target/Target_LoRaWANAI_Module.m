@@ -10,7 +10,8 @@
 
 #import "MKAIScanController.h"
 //
-#import "MKAIAboutController.h"
+#import "MKLoRaAboutController.h"
+#import "MKAIAboutModel.h"
 
 @implementation Target_LoRaWANAI_Module
 
@@ -21,7 +22,9 @@
 
 /// 关于页面
 - (UIViewController *)Action_LoRaWANAI_Module_AboutController:(NSDictionary *)params {
-    return [[MKAIAboutController alloc] init];
+    MKLoRaAboutController *vc = [[MKLoRaAboutController alloc] init];
+    vc.protocol = [[MKAIAboutModel alloc] init];
+    return vc;
 }
 
 @end

@@ -24,7 +24,8 @@
 
 #import "MKAIBleGatewaySettingsModel.h"
 
-#import "MKAIScanReportController.h"
+#import "MKLoRaScanReportController.h"
+#import "MKAIScanReportModel.h"
 #import "MKAIFilterSettingController.h"
 #import "MKAIPayloadContentController.h"
 #import "MKAIAlarmPayloadSettingsModel.h"
@@ -121,7 +122,8 @@ MKTextButtonCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Scan&Report Strategies
-        MKAIScanReportController *vc = [[MKAIScanReportController alloc] init];
+        MKLoRaScanReportController *vc = [[MKLoRaScanReportController alloc] init];
+        vc.protocol = [[MKAIScanReportModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

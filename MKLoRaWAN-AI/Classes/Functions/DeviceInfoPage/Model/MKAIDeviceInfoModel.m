@@ -22,6 +22,23 @@
 
 @implementation MKAIDeviceInfoModel
 
+#pragma mark - MKLoRaDeviceInfoPageProtocol
+- (NSString *)deviceInfoPageBatteryDisplayText {
+    return [NSString stringWithFormat:@"%@V", self.battery];
+}
+
+- (BOOL)deviceInfoPageSupportDecoderExport {
+    return YES;
+}
+
+- (BOOL)deviceInfoPageShouldObserveDFUNotification {
+    return YES;
+}
+
+- (NSString *)deviceInfoPageStartDFUNotificationName {
+    return @"mk_ai_startDfuProcessNotification";
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readBatteryPower]) {

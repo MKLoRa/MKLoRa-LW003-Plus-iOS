@@ -19,7 +19,8 @@
 
 #import "MKAILoRaPageModel.h"
 
-#import "MKAILoRaAppSettingController.h"
+#import "MKLoRaApplicationController.h"
+#import "MKAILoRaAppSettingModel.h"
 #import "MKLoRaFullSettingController.h"
 #import "MKAILoRaSettingModel.h"
 
@@ -69,7 +70,8 @@
     }
     if (indexPath.row == 2) {
         //Application Settings
-        MKAILoRaAppSettingController *vc = [[MKAILoRaAppSettingController alloc] init];
+        MKLoRaApplicationController *vc = [[MKLoRaApplicationController alloc] init];
+        vc.protocol = [[MKAILoRaAppSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

@@ -28,7 +28,8 @@
 #import "MKAIGpsFixSettingsModel.h"
 #import "MKLoRaBleSettingsController.h"
 #import "MKAIBleSettingsModel.h"
-#import "MKAITHSettingsController.h"
+#import "MKLoRaTHSettingsController.h"
+#import "MKAITHSettingsModel.h"
 #import "MKAIOnOffSettingsController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKAIAxisSettingModel.h"
@@ -124,7 +125,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //T&H Settings
-        MKAITHSettingsController *vc = [[MKAITHSettingsController alloc] init];
+        MKLoRaTHSettingsController *vc = [[MKLoRaTHSettingsController alloc] init];
+        vc.protocol = [[MKAITHSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

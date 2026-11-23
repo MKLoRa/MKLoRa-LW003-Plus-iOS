@@ -40,11 +40,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL response;
 
-@property (nonatomic, strong)NSMutableArray <MKAIOtherBlockOptionModel *>*blockList;
+@property (nonatomic, strong)NSMutableArray *blockList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configBlockOptionList:(NSArray <MKAIOtherBlockOptionModel *>*)list
+- (void)configBlockOptionList:(NSArray *)list
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock;
 

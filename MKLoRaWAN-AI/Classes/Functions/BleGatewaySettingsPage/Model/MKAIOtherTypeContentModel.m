@@ -40,6 +40,8 @@
 
 @interface MKAIOtherTypeContentModel ()
 
+@property (nonatomic, strong)NSMutableArray <MKAIOtherBlockOptionModel *>*optionModelList;
+
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
@@ -70,15 +72,31 @@
     });
 }
 
-- (void)configBlockOptionList:(NSArray <MKAIOtherBlockOptionModel *>*)list
+- (void)configBlockOptionList:(NSArray *)list
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock {
+    NSMutableArray *optionList = [NSMutableArray array];
+    for (NSInteger i = 0; i < list.count; i ++) {
+        NSDictionary *item = list[i];
+        if (![item isKindOfClass:[NSDictionary class]]) {
+            continue;
+        }
+        MKAIOtherBlockOptionModel *model = [[MKAIOtherBlockOptionModel alloc] init];
+        model.dataType = SafeStr(item[@"dataType"]);
+        model.minIndex = [item[@"minIndex"] integerValue];
+        model.maxIndex = [item[@"maxIndex"] integerValue];
+        if (![model validParams]) {
+            [self operationFailedBlockWithMsg:[NSString stringWithFormat:@"Data block %@ Params Error",@(i + 1)] block:failedBlock];
+            return;
+        }
+        [optionList addObject:model];
+    }
     dispatch_async(self.readQueue, ^{
         if (![self configOtherContent]) {
             [self operationFailedBlockWithMsg:@"Config Other Content Error" block:failedBlock];
             return;
         }
-        if (![self configOtherBlockOptions:list]) {
+        if (![self configOtherBlockOptions:optionList]) {
             [self operationFailedBlockWithMsg:@"Config Other Block Options Error" block:failedBlock];
             return;
         }
@@ -132,7 +150,7 @@
             model.dataType = ([dic[@"type"] isEqualToString:@"00"] ? @"" : dic[@"type"]);
             model.minIndex = [dic[@"start"] integerValue];
             model.maxIndex = [dic[@"end"] integerValue];
-            [self.blockList addObject:model];
+            [self.optionModelList addObject:model];
         }
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -165,6 +183,23 @@
 }
 
 #pragma mark - getter
+- (NSMutableArray *)blockList {
+    NSMutableArray *list = [NSMutableArray array];
+    for (MKAIOtherBlockOptionModel *model in self.optionModelList) {
+        [list addObject:@{@"dataType":SafeStr(model.dataType),
+                          @"minIndex":@(model.minIndex),
+                          @"maxIndex":@(model.maxIndex)}];
+    }
+    return list;
+}
+
+- (NSMutableArray<MKAIOtherBlockOptionModel *> *)optionModelList {
+    if (!_optionModelList) {
+        _optionModelList = [NSMutableArray array];
+    }
+    return _optionModelList;
+}
+
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {
         _semaphore = dispatch_semaphore_create(0);
@@ -177,13 +212,6 @@
         _readQueue = dispatch_queue_create("OtherContentQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
-}
-
-- (NSMutableArray<MKAIOtherBlockOptionModel *> *)blockList {
-    if (!_blockList) {
-        _blockList = [NSMutableArray array];
-    }
-    return _blockList;
 }
 
 @end

@@ -144,7 +144,7 @@
 
 - (BOOL)configOtherBlockOptions:(NSArray <MKAIOtherBlockOptionModel *>*)optionsList {
     __block BOOL success = NO;
-    [MKAIInterface ai_configOtherBlockOptions:optionsList sucBlock:^{
+    [MKAIInterface ai_configOtherBlockOptions:(NSArray <mk_ai_otherTypeBlockDataProtocol> *)optionsList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

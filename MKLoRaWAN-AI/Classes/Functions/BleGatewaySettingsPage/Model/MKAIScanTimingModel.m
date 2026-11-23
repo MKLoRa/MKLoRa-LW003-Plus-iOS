@@ -79,7 +79,7 @@
 
 - (BOOL)configScanTimePoint:(NSArray <MKAIScanTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKAIInterface ai_configScanAlwaysOnTimingReportTimePoint:pointList sucBlock:^{
+    [MKAIInterface ai_configScanAlwaysOnTimingReportTimePoint:(NSArray <mk_ai_scanTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

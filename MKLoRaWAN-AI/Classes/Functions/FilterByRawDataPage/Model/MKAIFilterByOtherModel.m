@@ -157,7 +157,7 @@
         [tempModel updateWithModel:model];
         [tempList addObject:tempModel];
     }
-    [MKAIInterface ai_configFilterByOtherConditions:tempList sucBlock:^{
+    [MKAIInterface ai_configFilterByOtherConditions:(NSArray <mk_ai_BLEFilterRawDataProtocol> *)tempList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

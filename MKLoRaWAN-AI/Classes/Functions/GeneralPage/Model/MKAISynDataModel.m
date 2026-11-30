@@ -11,7 +11,7 @@
 
 #import "MKBLEBaseSDKAdopter.h"
 
-#import "MKAIDatabaseManager.h"
+#import "MKLoRaSyncDatabaseManager.h"
 
 #import "MKAIInterface.h"
 #import "MKAIInterface+MKAIConfig.h"
@@ -114,17 +114,17 @@
 #pragma mark - 本地缓存
 - (void)readLocalDataWithSucBlock:(void (^)(NSArray<NSDictionary *> * _Nonnull))sucBlock
                       failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKAIDatabaseManager readDataListWithSucBlock:sucBlock failedBlock:failedBlock];
+    [MKLoRaSyncDatabaseManager readDataListWithDatabaseName:@"LoRaWANBVDB" tableName:@"LoRaWANBVTable" sucBlock:sucBlock failedBlock:failedBlock];
 }
 
 - (BOOL)clearLocalData {
-    return [MKAIDatabaseManager clearDataTable];
+    return [MKLoRaSyncDatabaseManager clearDataTableWithDatabaseName:@"LoRaWANBVDB" tableName:@"LoRaWANBVTable"];
 }
 
 - (void)saveLocalDataList:(NSArray<NSDictionary *> *)dataList
                  sucBlock:(void (^)(void))sucBlock
               failedBlock:(void (^)(NSError * _Nonnull error))failedBlock {
-    [MKAIDatabaseManager insertDataList:dataList sucBlock:sucBlock failedBlock:failedBlock];
+    [MKLoRaSyncDatabaseManager insertDataList:dataList databaseName:@"LoRaWANBVDB" tableName:@"LoRaWANBVTable" sucBlock:sucBlock failedBlock:failedBlock];
 }
 
 #pragma mark - 页面配置

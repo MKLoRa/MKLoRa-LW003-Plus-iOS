@@ -15,10 +15,11 @@
 
 #import "MKFilterByMacController.h"
 #import "MKFilterByAdvNameController.h"
-#import "MKAIFilterByRawDataController.h"
+#import "MKFilterByRawDataController.h"
 
 #import "MKAIFilterByMacModel.h"
 #import "MKAIFilterByAdvNameModel.h"
+#import "MKAIFilterByRawDataModel.h"
 
 @interface MKAIFilterSettingModel ()
 
@@ -205,7 +206,8 @@
 }
 
 - (void)filterSettingPagePushFilterByRawDataFromController:(UIViewController *)controller {
-    MKAIFilterByRawDataController *vc = [[MKAIFilterByRawDataController alloc] init];
+    MKAIFilterByRawDataModel *model = [[MKAIFilterByRawDataModel alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:model];
     [controller.navigationController pushViewController:vc animated:YES];
 }
 

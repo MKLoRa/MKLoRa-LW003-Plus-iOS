@@ -55,7 +55,7 @@
     return self;
 }
 
-#pragma mark - MKAIFilterByRawDataProtocol
+#pragma mark - MKFilterByRawDataProtocol
 
 - (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
     return @[@(mk_filterByRawDataType_BXPButton),

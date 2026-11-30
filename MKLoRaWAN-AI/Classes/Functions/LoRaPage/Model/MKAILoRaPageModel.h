@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAILoRaPageModel : NSObject
+@interface MKAILoRaPageModel : NSObject<MKLoRaPageProtocol>
 
 @property (nonatomic, copy)NSString *modem;
 
